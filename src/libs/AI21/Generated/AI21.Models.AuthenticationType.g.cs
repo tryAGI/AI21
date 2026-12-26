@@ -4,7 +4,7 @@
 namespace AI21
 {
     /// <summary>
-    /// An enumeration.
+    ///
     /// </summary>
     public enum AuthenticationType
     {

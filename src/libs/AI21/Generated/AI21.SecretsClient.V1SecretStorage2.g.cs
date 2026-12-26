@@ -26,12 +26,10 @@ namespace AI21
             {                s_V1SecretStorage2SecurityRequirement0,
             };
         partial void PrepareV1SecretStorage2Arguments(
-            global::System.Net.Http.HttpClient httpClient,
-            global::AI21.CreateSecretPayload request);
+            global::System.Net.Http.HttpClient httpClient);
         partial void PrepareV1SecretStorage2Request(
             global::System.Net.Http.HttpClient httpClient,
-            global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            global::AI21.CreateSecretPayload request);
+            global::System.Net.Http.HttpRequestMessage httpRequestMessage);
         partial void ProcessV1SecretStorage2Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -42,21 +40,16 @@ namespace AI21
             ref string content);
 
         /// <summary>
-        /// Save Secret
+        /// Get Secret List
         /// </summary>
-        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::AI21.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<string> V1SecretStorage2Async(
-
-            global::AI21.CreateSecretPayload request,
             global::AI21.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await V1SecretStorage2AsResponseAsync(
-
-                request: request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -64,25 +57,19 @@ namespace AI21
             return __response.Body;
         }
         /// <summary>
-        /// Save Secret
+        /// Get Secret List
         /// </summary>
-        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::AI21.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::AI21.AutoSDKHttpResponse<string>> V1SecretStorage2AsResponseAsync(
-
-            global::AI21.CreateSecretPayload request,
             global::AI21.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            request = request ?? throw new global::System.ArgumentNullException(nameof(request));
-
             PrepareArguments(
                 client: HttpClient);
             PrepareV1SecretStorage2Arguments(
-                httpClient: HttpClient,
-                request: request);
+                httpClient: HttpClient);
 
 
             var __authorizations = global::AI21.EndPointSecurityResolver.ResolveAuthorizations(
@@ -116,7 +103,7 @@ namespace AI21
                     clientParameters: Options.QueryParameters,
                     requestParameters: requestOptions?.QueryParameters);
                 var __httpRequest = new global::System.Net.Http.HttpRequestMessage(
-                    method: global::System.Net.Http.HttpMethod.Post,
+                    method: global::System.Net.Http.HttpMethod.Get,
                     requestUri: new global::System.Uri(__path, global::System.UriKind.RelativeOrAbsolute));
 #if NET6_0_OR_GREATER
                 __httpRequest.Version = global::System.Net.HttpVersion.Version11;
@@ -139,12 +126,6 @@ namespace AI21
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
-                            var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
-                            var __httpRequestContent = new global::System.Net.Http.StringContent(
-                                content: __httpRequestContentBody,
-                                encoding: global::System.Text.Encoding.UTF8,
-                                mediaType: "application/json");
-                            __httpRequest.Content = __httpRequestContent;
                 global::AI21.AutoSDKRequestOptionsSupport.ApplyHeaders(
                     request: __httpRequest,
                     clientHeaders: Options.Headers,
@@ -155,8 +136,7 @@ namespace AI21
                     request: __httpRequest);
                 PrepareV1SecretStorage2Request(
                     httpClient: HttpClient,
-                    httpRequestMessage: __httpRequest,
-                    request: request);
+                    httpRequestMessage: __httpRequest);
 
                 return __httpRequest;
             }
@@ -176,7 +156,7 @@ namespace AI21
                                 operationId: "V1SecretStorage2",
                                 methodName: "V1SecretStorage2Async",
                                 pathTemplate: "\"/studio/v1/secrets\"",
-                                httpMethod: "POST",
+                                httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -210,7 +190,7 @@ namespace AI21
                                 operationId: "V1SecretStorage2",
                                 methodName: "V1SecretStorage2Async",
                                 pathTemplate: "\"/studio/v1/secrets\"",
-                                httpMethod: "POST",
+                                httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -251,7 +231,7 @@ namespace AI21
                                 operationId: "V1SecretStorage2",
                                 methodName: "V1SecretStorage2Async",
                                 pathTemplate: "\"/studio/v1/secrets\"",
-                                httpMethod: "POST",
+                                httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -299,7 +279,7 @@ namespace AI21
                                 operationId: "V1SecretStorage2",
                                 methodName: "V1SecretStorage2Async",
                                 pathTemplate: "\"/studio/v1/secrets\"",
-                                httpMethod: "POST",
+                                httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -321,7 +301,7 @@ namespace AI21
                                 operationId: "V1SecretStorage2",
                                 methodName: "V1SecretStorage2Async",
                                 pathTemplate: "\"/studio/v1/secrets\"",
-                                httpMethod: "POST",
+                                httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -335,43 +315,6 @@ namespace AI21
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Validation Error
-                            if ((int)__response.StatusCode == 422)
-                            {
-                                string? __content_422 = null;
-                                global::System.Exception? __exception_422 = null;
-                                global::AI21.HTTPValidationError? __value_422 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::AI21.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::AI21.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_422 = __ex;
-                                }
-
-
-                                throw global::AI21.ApiException<global::AI21.HTTPValidationError>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_422,
-                                    responseBody: __content_422,
-                                    responseObject: __value_422,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
 
                             if (__effectiveReadResponseAsString)
                             {
@@ -463,31 +406,6 @@ namespace AI21
             {
                 __httpRequest?.Dispose();
             }
-        }
-        /// <summary>
-        /// Save Secret
-        /// </summary>
-        /// <param name="secretName"></param>
-        /// <param name="secretValue"></param>
-        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
-        /// <param name="cancellationToken">The token to cancel the operation with</param>
-        /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<string> V1SecretStorage2Async(
-            string secretName,
-            string secretValue,
-            global::AI21.AutoSDKRequestOptions? requestOptions = default,
-            global::System.Threading.CancellationToken cancellationToken = default)
-        {
-            var __request = new global::AI21.CreateSecretPayload
-            {
-                SecretName = secretName,
-                SecretValue = secretValue,
-            };
-
-            return await V1SecretStorage2Async(
-                request: __request,
-                requestOptions: requestOptions,
-                cancellationToken: cancellationToken).ConfigureAwait(false);
         }
     }
 }

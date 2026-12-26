@@ -37,7 +37,7 @@ internal static partial class V1CreateAssistantCommandApiCommand
         Description = @"",
     };
 
-    private static Option<global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>?> Tools { get; } = new(
+    private static Option<global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>?> Tools { get; } = new(
         name: @"--tools")
     {
         Description = @"",

@@ -4,7 +4,7 @@
 namespace AI21
 {
     /// <summary>
-    /// Demo configuration
+    ///
     /// </summary>
     public sealed partial class DemoCreateConfig
     {

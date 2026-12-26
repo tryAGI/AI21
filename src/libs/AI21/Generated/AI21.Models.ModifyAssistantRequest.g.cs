@@ -21,10 +21,9 @@ namespace AI21
         public string? Description { get; set; }
 
         /// <summary>
-        /// An enumeration.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("optimization")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.RunOptimizationJsonConverter))]
         public global::AI21.RunOptimization? Optimization { get; set; }
 
         /// <summary>
@@ -49,7 +48,7 @@ namespace AI21
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
-        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? Tools { get; set; }
+        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? Tools { get; set; }
 
         /// <summary>
         ///
@@ -58,24 +57,21 @@ namespace AI21
         public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? Requirements { get; set; }
 
         /// <summary>
-        /// An enumeration.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("budget")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.BudgetLevelJsonConverter))]
         public global::AI21.BudgetLevel? Budget { get; set; }
 
         /// <summary>
-        /// An enumeration.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("visibility")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.VisibilityJsonConverter))]
         public global::AI21.Visibility? Visibility { get; set; }
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("response_language")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.ModifyAssistantRequestResponseLanguageJsonConverter))]
         public global::AI21.ModifyAssistantRequestResponseLanguage? ResponseLanguage { get; set; }
 
         /// <summary>
@@ -107,9 +103,7 @@ namespace AI21
         /// </summary>
         /// <param name="name"></param>
         /// <param name="description"></param>
-        /// <param name="optimization">
-        /// An enumeration.
-        /// </param>
+        /// <param name="optimization"></param>
         /// <param name="avatar"></param>
         /// <param name="isArchived">
         /// Default Value: false
@@ -117,12 +111,8 @@ namespace AI21
         /// <param name="models"></param>
         /// <param name="tools"></param>
         /// <param name="requirements"></param>
-        /// <param name="budget">
-        /// An enumeration.
-        /// </param>
-        /// <param name="visibility">
-        /// An enumeration.
-        /// </param>
+        /// <param name="budget"></param>
+        /// <param name="visibility"></param>
         /// <param name="responseLanguage"></param>
         /// <param name="systemPrompt"></param>
         /// <param name="workflowConfig"></param>
@@ -137,7 +127,7 @@ namespace AI21
             string? avatar,
             bool? isArchived,
             global::System.Collections.Generic.IList<string>? models,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? tools,
+            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? tools,
             global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? requirements,
             global::AI21.BudgetLevel? budget,
             global::AI21.Visibility? visibility,

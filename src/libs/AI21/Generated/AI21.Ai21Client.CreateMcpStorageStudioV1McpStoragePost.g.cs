@@ -474,9 +474,7 @@ namespace AI21
         /// <param name="serverUrl"></param>
         /// <param name="serverLabel"></param>
         /// <param name="workspaceId"></param>
-        /// <param name="authenticationType">
-        /// An enumeration.
-        /// </param>
+        /// <param name="authenticationType"></param>
         /// <param name="authHeaderName"></param>
         /// <param name="authValue"></param>
         /// <param name="allowedTools"></param>

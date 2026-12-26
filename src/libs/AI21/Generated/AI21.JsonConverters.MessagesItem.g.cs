@@ -28,11 +28,11 @@ namespace AI21.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::AI21.UserMessage)}");
                 user = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::AI21.AssistantMessage? assistant = default;
+            global::AI21.AssistantMessageInput? assistant = default;
             if (discriminator?.Role == global::AI21.ChatRequestMessageDiscriminatorRole.Assistant)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::AI21.AssistantMessage), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::AI21.AssistantMessage> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::AI21.AssistantMessage)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::AI21.AssistantMessageInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::AI21.AssistantMessageInput> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::AI21.AssistantMessageInput)}");
                 assistant = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::AI21.ToolMessage? tool = default;
@@ -81,8 +81,8 @@ namespace AI21.JsonConverters
             }
             else if (value.IsAssistant)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::AI21.AssistantMessage), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::AI21.AssistantMessage?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::AI21.AssistantMessage).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::AI21.AssistantMessageInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::AI21.AssistantMessageInput?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::AI21.AssistantMessageInput).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAssistant(), typeInfo);
             }
             else if (value.IsTool)

@@ -5,77 +5,41 @@ namespace AI21
     public partial interface ILibraryManagementClient
     {
         /// <summary>
-        /// Update File<br/>
-        /// Update the specified parameters of a specific document in the user's library.<br/>
-        /// This operation currently supports updating the publicUrl and labels parameters.<br/>
-        /// &gt; **This operation overwrites the specified items with the new data you provide.**<br/>
-        /// &gt; If you wish to add new labels to the labels list without removing the existing ones,<br/>
-        /// &gt; you must submit a labels list that includes both the current and new labels.**<br/>
-        /// &gt;<br/>
-        /// &gt; For instance, if the current labels are "Label A" and "Label B", and you wish to<br/>
-        /// &gt; add "New Label C" and "New Label D" to the list, you must specify `"labels": ["Label A", "Label B", "New Label C", "New Label D"]`.
+        /// Get File By Id<br/>
+        /// Retrieve a list of documents in the user's library. Optionally specify a<br/>
+        /// filter to find only files with matching labels or paths. This method<br/>
+        /// returns only metadata about files; to download a file, call<br/>
+        /// `GET .../files/{file_id}/download`<br/>
+        /// When specifying qualifiers with your request, only files that match<br/>
+        /// _all_ qualifiers will be returns. So, for example, if you specify<br/>
+        /// `label='financial'` and `status='UPLOADED'`, only files with the label<br/>
+        /// "financial" AND status UPLOADED will be returned.
         /// </summary>
         /// <param name="fileId"></param>
-        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::AI21.ApiException"></exception>
-        global::System.Threading.Tasks.Task<string> V1LibraryManagement3Async(
+        global::System.Threading.Tasks.Task<global::AI21.FileResponse> V1LibraryManagement3Async(
             global::System.Guid fileId,
-
-            global::AI21.FilesUpdateRequest request,
             global::AI21.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Update File<br/>
-        /// Update the specified parameters of a specific document in the user's library.<br/>
-        /// This operation currently supports updating the publicUrl and labels parameters.<br/>
-        /// &gt; **This operation overwrites the specified items with the new data you provide.**<br/>
-        /// &gt; If you wish to add new labels to the labels list without removing the existing ones,<br/>
-        /// &gt; you must submit a labels list that includes both the current and new labels.**<br/>
-        /// &gt;<br/>
-        /// &gt; For instance, if the current labels are "Label A" and "Label B", and you wish to<br/>
-        /// &gt; add "New Label C" and "New Label D" to the list, you must specify `"labels": ["Label A", "Label B", "New Label C", "New Label D"]`.
+        /// Get File By Id<br/>
+        /// Retrieve a list of documents in the user's library. Optionally specify a<br/>
+        /// filter to find only files with matching labels or paths. This method<br/>
+        /// returns only metadata about files; to download a file, call<br/>
+        /// `GET .../files/{file_id}/download`<br/>
+        /// When specifying qualifiers with your request, only files that match<br/>
+        /// _all_ qualifiers will be returns. So, for example, if you specify<br/>
+        /// `label='financial'` and `status='UPLOADED'`, only files with the label<br/>
+        /// "financial" AND status UPLOADED will be returned.
         /// </summary>
         /// <param name="fileId"></param>
-        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::AI21.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::AI21.AutoSDKHttpResponse<string>> V1LibraryManagement3AsResponseAsync(
+        global::System.Threading.Tasks.Task<global::AI21.AutoSDKHttpResponse<global::AI21.FileResponse>> V1LibraryManagement3AsResponseAsync(
             global::System.Guid fileId,
-
-            global::AI21.FilesUpdateRequest request,
-            global::AI21.AutoSDKRequestOptions? requestOptions = default,
-            global::System.Threading.CancellationToken cancellationToken = default);
-        /// <summary>
-        /// Update File<br/>
-        /// Update the specified parameters of a specific document in the user's library.<br/>
-        /// This operation currently supports updating the publicUrl and labels parameters.<br/>
-        /// &gt; **This operation overwrites the specified items with the new data you provide.**<br/>
-        /// &gt; If you wish to add new labels to the labels list without removing the existing ones,<br/>
-        /// &gt; you must submit a labels list that includes both the current and new labels.**<br/>
-        /// &gt;<br/>
-        /// &gt; For instance, if the current labels are "Label A" and "Label B", and you wish to<br/>
-        /// &gt; add "New Label C" and "New Label D" to the list, you must specify `"labels": ["Label A", "Label B", "New Label C", "New Label D"]`.
-        /// </summary>
-        /// <param name="fileId"></param>
-        /// <param name="publicUrl">
-        /// The public URL of the file, if any. This URL is not validated by<br/>
-        /// AI21 or used in any way. It is strictly a piece of metadata that you can<br/>
-        /// optionally attach to a file.
-        /// </param>
-        /// <param name="labels">
-        /// Any labels to associate with this file. Separate multiple labels with commas. If<br/>
-        /// provided, will overwrite all existing labels.
-        /// </param>
-        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
-        /// <param name="cancellationToken">The token to cancel the operation with</param>
-        /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<string> V1LibraryManagement3Async(
-            global::System.Guid fileId,
-            string? publicUrl = default,
-            global::System.Collections.Generic.IList<string>? labels = default,
             global::AI21.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }
