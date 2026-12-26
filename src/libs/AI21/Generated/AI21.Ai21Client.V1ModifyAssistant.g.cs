@@ -483,9 +483,7 @@ namespace AI21
         /// <param name="assistantId"></param>
         /// <param name="name"></param>
         /// <param name="description"></param>
-        /// <param name="optimization">
-        /// An enumeration.
-        /// </param>
+        /// <param name="optimization"></param>
         /// <param name="avatar"></param>
         /// <param name="isArchived">
         /// Default Value: false
@@ -493,12 +491,8 @@ namespace AI21
         /// <param name="models"></param>
         /// <param name="tools"></param>
         /// <param name="requirements"></param>
-        /// <param name="budget">
-        /// An enumeration.
-        /// </param>
-        /// <param name="visibility">
-        /// An enumeration.
-        /// </param>
+        /// <param name="budget"></param>
+        /// <param name="visibility"></param>
         /// <param name="responseLanguage"></param>
         /// <param name="systemPrompt"></param>
         /// <param name="workflowConfig"></param>
@@ -514,7 +508,7 @@ namespace AI21
             string? avatar = default,
             bool? isArchived = default,
             global::System.Collections.Generic.IList<string>? models = default,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? tools = default,
+            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? tools = default,
             global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? requirements = default,
             global::AI21.BudgetLevel? budget = default,
             global::AI21.Visibility? visibility = default,

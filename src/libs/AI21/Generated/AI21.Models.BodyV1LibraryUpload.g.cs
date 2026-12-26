@@ -50,7 +50,6 @@ namespace AI21
         /// Default Value: immediate
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("upload_mode")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.UploadModeJsonConverter))]
         public global::AI21.UploadMode? UploadMode { get; set; }
 
         /// <summary>

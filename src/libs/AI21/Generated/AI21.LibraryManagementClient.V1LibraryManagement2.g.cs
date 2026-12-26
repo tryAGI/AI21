@@ -27,11 +27,13 @@ namespace AI21
             };
         partial void PrepareV1LibraryManagement2Arguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref global::System.Guid fileId);
+            ref global::System.Guid fileId,
+            global::AI21.FilesUpdateRequest request);
         partial void PrepareV1LibraryManagement2Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            global::System.Guid fileId);
+            global::System.Guid fileId,
+            global::AI21.FilesUpdateRequest request);
         partial void ProcessV1LibraryManagement2Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -42,27 +44,32 @@ namespace AI21
             ref string content);
 
         /// <summary>
-        /// Get File By Id<br/>
-        /// Retrieve a list of documents in the user's library. Optionally specify a<br/>
-        /// filter to find only files with matching labels or paths. This method<br/>
-        /// returns only metadata about files; to download a file, call<br/>
-        /// `GET .../files/{file_id}/download`<br/>
-        /// When specifying qualifiers with your request, only files that match<br/>
-        /// _all_ qualifiers will be returns. So, for example, if you specify<br/>
-        /// `label='financial'` and `status='UPLOADED'`, only files with the label<br/>
-        /// "financial" AND status UPLOADED will be returned.
+        /// Update File<br/>
+        /// Update the specified parameters of a specific document in the user's library.<br/>
+        /// This operation currently supports updating the publicUrl and labels parameters.<br/>
+        /// &gt; **This operation overwrites the specified items with the new data you provide.**<br/>
+        /// &gt; If you wish to add new labels to the labels list without removing the existing ones,<br/>
+        /// &gt; you must submit a labels list that includes both the current and new labels.**<br/>
+        /// &gt;<br/>
+        /// &gt; For instance, if the current labels are "Label A" and "Label B", and you wish to<br/>
+        /// &gt; add "New Label C" and "New Label D" to the list, you must specify `"labels": ["Label A", "Label B", "New Label C", "New Label D"]`.
         /// </summary>
         /// <param name="fileId"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::AI21.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::AI21.FileResponse> V1LibraryManagement2Async(
+        public async global::System.Threading.Tasks.Task<string> V1LibraryManagement2Async(
             global::System.Guid fileId,
+
+            global::AI21.FilesUpdateRequest request,
             global::AI21.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await V1LibraryManagement2AsResponseAsync(
                 fileId: fileId,
+
+                request: request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -70,30 +77,36 @@ namespace AI21
             return __response.Body;
         }
         /// <summary>
-        /// Get File By Id<br/>
-        /// Retrieve a list of documents in the user's library. Optionally specify a<br/>
-        /// filter to find only files with matching labels or paths. This method<br/>
-        /// returns only metadata about files; to download a file, call<br/>
-        /// `GET .../files/{file_id}/download`<br/>
-        /// When specifying qualifiers with your request, only files that match<br/>
-        /// _all_ qualifiers will be returns. So, for example, if you specify<br/>
-        /// `label='financial'` and `status='UPLOADED'`, only files with the label<br/>
-        /// "financial" AND status UPLOADED will be returned.
+        /// Update File<br/>
+        /// Update the specified parameters of a specific document in the user's library.<br/>
+        /// This operation currently supports updating the publicUrl and labels parameters.<br/>
+        /// &gt; **This operation overwrites the specified items with the new data you provide.**<br/>
+        /// &gt; If you wish to add new labels to the labels list without removing the existing ones,<br/>
+        /// &gt; you must submit a labels list that includes both the current and new labels.**<br/>
+        /// &gt;<br/>
+        /// &gt; For instance, if the current labels are "Label A" and "Label B", and you wish to<br/>
+        /// &gt; add "New Label C" and "New Label D" to the list, you must specify `"labels": ["Label A", "Label B", "New Label C", "New Label D"]`.
         /// </summary>
         /// <param name="fileId"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::AI21.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::AI21.AutoSDKHttpResponse<global::AI21.FileResponse>> V1LibraryManagement2AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::AI21.AutoSDKHttpResponse<string>> V1LibraryManagement2AsResponseAsync(
             global::System.Guid fileId,
+
+            global::AI21.FilesUpdateRequest request,
             global::AI21.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
+            request = request ?? throw new global::System.ArgumentNullException(nameof(request));
+
             PrepareArguments(
                 client: HttpClient);
             PrepareV1LibraryManagement2Arguments(
                 httpClient: HttpClient,
-                fileId: ref fileId);
+                fileId: ref fileId,
+                request: request);
 
 
             var __authorizations = global::AI21.EndPointSecurityResolver.ResolveAuthorizations(
@@ -127,7 +140,7 @@ namespace AI21
                     clientParameters: Options.QueryParameters,
                     requestParameters: requestOptions?.QueryParameters);
                 var __httpRequest = new global::System.Net.Http.HttpRequestMessage(
-                    method: global::System.Net.Http.HttpMethod.Get,
+                    method: global::System.Net.Http.HttpMethod.Put,
                     requestUri: new global::System.Uri(__path, global::System.UriKind.RelativeOrAbsolute));
 #if NET6_0_OR_GREATER
                 __httpRequest.Version = global::System.Net.HttpVersion.Version11;
@@ -150,6 +163,12 @@ namespace AI21
                     __httpRequest.Headers.Add(__authorization.Name, __authorization.Value);
                 }
             }
+                            var __httpRequestContentBody = request.ToJson(JsonSerializerContext);
+                            var __httpRequestContent = new global::System.Net.Http.StringContent(
+                                content: __httpRequestContentBody,
+                                encoding: global::System.Text.Encoding.UTF8,
+                                mediaType: "application/json");
+                            __httpRequest.Content = __httpRequestContent;
                 global::AI21.AutoSDKRequestOptionsSupport.ApplyHeaders(
                     request: __httpRequest,
                     clientHeaders: Options.Headers,
@@ -161,7 +180,8 @@ namespace AI21
                 PrepareV1LibraryManagement2Request(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    fileId: fileId);
+                    fileId: fileId,
+                    request: request);
 
                 return __httpRequest;
             }
@@ -181,7 +201,7 @@ namespace AI21
                                 operationId: "V1LibraryManagement2",
                                 methodName: "V1LibraryManagement2Async",
                                 pathTemplate: "$\"/studio/v1/library/files/{fileId}\"",
-                                httpMethod: "GET",
+                                httpMethod: "PUT",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -215,7 +235,7 @@ namespace AI21
                                 operationId: "V1LibraryManagement2",
                                 methodName: "V1LibraryManagement2Async",
                                 pathTemplate: "$\"/studio/v1/library/files/{fileId}\"",
-                                httpMethod: "GET",
+                                httpMethod: "PUT",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: null,
@@ -256,7 +276,7 @@ namespace AI21
                                 operationId: "V1LibraryManagement2",
                                 methodName: "V1LibraryManagement2Async",
                                 pathTemplate: "$\"/studio/v1/library/files/{fileId}\"",
-                                httpMethod: "GET",
+                                httpMethod: "PUT",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -304,7 +324,7 @@ namespace AI21
                                 operationId: "V1LibraryManagement2",
                                 methodName: "V1LibraryManagement2Async",
                                 pathTemplate: "$\"/studio/v1/library/files/{fileId}\"",
-                                httpMethod: "GET",
+                                httpMethod: "PUT",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -326,7 +346,7 @@ namespace AI21
                                 operationId: "V1LibraryManagement2",
                                 methodName: "V1LibraryManagement2Async",
                                 pathTemplate: "$\"/studio/v1/library/files/{fileId}\"",
-                                httpMethod: "GET",
+                                httpMethod: "PUT",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
                                 response: __response,
@@ -399,13 +419,11 @@ namespace AI21
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::AI21.FileResponse.FromJson(__content, JsonSerializerContext) ??
-                                        throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::AI21.AutoSDKHttpResponse<global::AI21.FileResponse>(
+                                    return new global::AI21.AutoSDKHttpResponse<string>(
                                         statusCode: __response.StatusCode,
                                         headers: global::AI21.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
-                                        body: __value);
+                                        body: __content);
                                 }
                                 catch (global::System.Exception __ex)
                                 {
@@ -425,19 +443,17 @@ namespace AI21
                                 try
                                 {
                                     __response.EnsureSuccessStatusCode();
-                                    using var __content = await __response.Content.ReadAsStreamAsync(
+                                    var __content = await __response.Content.ReadAsStringAsync(
                 #if NET5_0_OR_GREATER
                                         __effectiveCancellationToken
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::AI21.FileResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
-                                        throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::AI21.AutoSDKHttpResponse<global::AI21.FileResponse>(
+                                    return new global::AI21.AutoSDKHttpResponse<string>(
                                         statusCode: __response.StatusCode,
                                         headers: global::AI21.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
-                                        body: __value);
+                                        body: __content);
                                 }
                                 catch (global::System.Exception __ex)
                                 {
@@ -472,6 +488,42 @@ namespace AI21
             {
                 __httpRequest?.Dispose();
             }
+        }
+        /// <summary>
+        /// Update File<br/>
+        /// Update the specified parameters of a specific document in the user's library.<br/>
+        /// This operation currently supports updating the publicUrl and labels parameters.<br/>
+        /// &gt; **This operation overwrites the specified items with the new data you provide.**<br/>
+        /// &gt; If you wish to add new labels to the labels list without removing the existing ones,<br/>
+        /// &gt; you must submit a labels list that includes both the current and new labels.**<br/>
+        /// &gt;<br/>
+        /// &gt; For instance, if the current labels are "Label A" and "Label B", and you wish to<br/>
+        /// &gt; add "New Label C" and "New Label D" to the list, you must specify `"labels": ["Label A", "Label B", "New Label C", "New Label D"]`.
+        /// </summary>
+        /// <param name="fileId"></param>
+        /// <param name="publicUrl"></param>
+        /// <param name="labels"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::System.InvalidOperationException"></exception>
+        public async global::System.Threading.Tasks.Task<string> V1LibraryManagement2Async(
+            global::System.Guid fileId,
+            string? publicUrl = default,
+            global::System.Collections.Generic.IList<string>? labels = default,
+            global::AI21.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            var __request = new global::AI21.FilesUpdateRequest
+            {
+                PublicUrl = publicUrl,
+                Labels = labels,
+            };
+
+            return await V1LibraryManagement2Async(
+                fileId: fileId,
+                request: __request,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
         }
     }
 }

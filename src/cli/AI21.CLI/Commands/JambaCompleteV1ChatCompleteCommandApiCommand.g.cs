@@ -10,20 +10,14 @@ internal static partial class JambaCompleteV1ChatCompleteCommandApiCommand
     private static Option<global::AI21.ModelName> Model { get; } = new(
         name: @"--model")
     {
-        Description = @"The name of the model to use. Choose one of the following values:
-* `jamba-instruct-preview`
-",
+        Description = @"",
         Required = true,
     };
 
     private static Option<global::System.Collections.Generic.IList<global::AI21.MessagesItem>> Messages { get; } = new(
         name: @"--messages")
     {
-        Description = @"The previous messages in this chat, from oldest (index 0) to newest. Messages
-must be alternating `user`/`assistant` messages, optionally starting with a `system`
-message. For single turn interactions, this should be an optional `system` message,
-and a single `user` message. Maximum total size for the list is about 256K tokens.
-",
+        Description = @"",
         Required = true,
     };
 
@@ -36,61 +30,36 @@ and a single `user` message. Maximum total size for the list is about 256K token
     private static Option<int?> N { get; } = new(
         name: @"--n")
     {
-        Description = @"How many chat responses to generate. _Range: 1 – 16_ **Notes:**
-- If `n > 1`, setting `temperature=0` will fail because all answers are guaranteed to be duplicates.
-- `n` must be 1 when `stream = True`
-",
+        Description = @"",
     };
 
     private static Option<int?> MaxTokens { get; } = new(
         name: @"--max-tokens")
     {
-        Description = @"The maximum number of tokens to allow for each generated response message. Typically
-the best way to limit output length is by providing a length limit in the system
-prompt (for example, ""limit your answers to three sentences""). _Range: 0 – 4096_
-",
+        Description = @"",
     };
 
     private static Option<double?> Temperature { get; } = new(
         name: @"--temperature")
     {
-        Description = @"How much variation to provide in each answer. Setting this value to 0 guarantees the
-same response to the same question every time. Setting a higher value encourages more
-variation. Modifies the distribution from which tokens are sampled.
-[More information](https://docs.ai21.com/docs/sampling-from-language-models#temperature)
-_Range: 0.0 – 2.0_
-",
+        Description = @"",
     };
 
     private static Option<double?> TopP { get; } = new(
         name: @"--top-p")
     {
-        Description = @"Limit the pool of next tokens in each step to the top N percentile of possible
-tokens, where 1.0 means the pool of all possible tokens, and 0.01 means the
-pool of only the most likely next tokens. [More information]
-(https://docs.ai21.com/docs/sampling-from-language-models#topp) _Range: 0 \<= value \<=1.0_
-",
+        Description = @"",
     };
 
     private static Option<global::AI21.AnyOf<string, global::System.Collections.Generic.IList<string>>?> Stop { get; } = new(
         name: @"--stop")
     {
-        Description = @"End the message when the model generates one of these strings. The stop sequence
-is not included in the generated message. Each sequence can be up to 64K long, and
-can contain newlines as `\n` characters. Examples:
-- Single stop string with a word and a period: ""monkeys.""
-- Multiple stop strings and a newline: [""cat"", ""dog"", "" ."", ""####"", ""\n""]
-",
+        Description = @"",
     };
 
     private static Option<bool?> Stream { get; } = CliRuntime.CreateNullableBoolOption(
         name: @"--stream",
-        description: @"Whether or not to stream the result one token at a time using
-[server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
-This can be useful when waiting for long results where a long wait time for an
-answer can be problematic, such as a chatbot. If set to `True`, then `n` must
-be 1. A streaming response is different than the non-streaming response.
-");
+        description: @"");
 
     private static Option<global::AI21.MockResponseConfig?> MockResponse { get; } = new(
         name: @"--mock-response")

@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class DeleteMCPStorageResponse
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -26,11 +24,7 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteMCPStorageResponse" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
+        /// <param name="id"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

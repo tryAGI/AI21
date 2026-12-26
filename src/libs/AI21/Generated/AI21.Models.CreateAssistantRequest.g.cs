@@ -43,7 +43,7 @@ namespace AI21
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
-        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? Tools { get; set; }
+        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? Tools { get; set; }
 
         /// <summary>
         ///
@@ -62,7 +62,6 @@ namespace AI21
         /// Default Value: default
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("assistant_type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.AssistantTypeJsonConverter))]
         public global::AI21.AssistantType? AssistantType { get; set; }
 
         /// <summary>
@@ -124,7 +123,7 @@ namespace AI21
             string? optimization,
             string? avatar,
             global::System.Collections.Generic.IList<string>? models,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? tools,
+            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? tools,
             global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? requirements,
             global::AI21.BudgetLevel? budget,
             global::AI21.AssistantType? assistantType,

@@ -18,14 +18,12 @@ namespace AI21
         /// Visibility of the demo (public/private)
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("visibility")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.DemoVisibilityJsonConverter))]
         public global::AI21.DemoVisibility? Visibility { get; set; }
 
         /// <summary>
         /// Status of the demo (active/inactive)
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.DemoStatusJsonConverter))]
         public global::AI21.DemoStatus? Status { get; set; }
 
         /// <summary>

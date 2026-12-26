@@ -12,8 +12,7 @@ namespace AI21
         /// Default Value: object
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.HTTPToolFunctionParametersTypeJsonConverter))]
-        public global::AI21.HTTPToolFunctionParametersType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         ///
@@ -49,7 +48,7 @@ namespace AI21
         public HTTPToolFunctionParameters(
             global::System.Collections.Generic.Dictionary<string, global::AI21.HTTPToolFunctionParamProperties> properties,
             global::System.Collections.Generic.IList<string> required,
-            global::AI21.HTTPToolFunctionParametersType? type)
+            string? type)
         {
             this.Type = type;
             this.Properties = properties ?? throw new global::System.ArgumentNullException(nameof(properties));

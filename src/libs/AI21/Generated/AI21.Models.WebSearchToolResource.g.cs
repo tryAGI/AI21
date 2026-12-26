@@ -12,8 +12,7 @@ namespace AI21
         /// Default Value: web_search
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.WebSearchToolResourceTypeJsonConverter))]
-        public global::AI21.WebSearchToolResourceType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         ///
@@ -68,7 +67,7 @@ namespace AI21
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public WebSearchToolResource(
-            global::AI21.WebSearchToolResourceType? type,
+            string? type,
             global::System.Collections.Generic.IList<string>? urls,
             bool? fallbackToWeb,
             string? querySuffix,

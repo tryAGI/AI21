@@ -29,10 +29,9 @@ namespace AI21
         public global::System.Guid? WorkspaceId { get; set; }
 
         /// <summary>
-        /// An enumeration.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("authentication_type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.AuthenticationTypeJsonConverter))]
         public global::AI21.AuthenticationType? AuthenticationType { get; set; }
 
         /// <summary>
@@ -65,9 +64,7 @@ namespace AI21
         /// <param name="serverUrl"></param>
         /// <param name="serverLabel"></param>
         /// <param name="workspaceId"></param>
-        /// <param name="authenticationType">
-        /// An enumeration.
-        /// </param>
+        /// <param name="authenticationType"></param>
         /// <param name="authHeaderName"></param>
         /// <param name="authValue"></param>
         /// <param name="allowedTools"></param>

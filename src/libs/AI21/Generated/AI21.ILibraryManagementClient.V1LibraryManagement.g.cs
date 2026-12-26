@@ -11,9 +11,7 @@ namespace AI21
         /// </summary>
         /// <param name="name"></param>
         /// <param name="path"></param>
-        /// <param name="status">
-        /// An enumeration.
-        /// </param>
+        /// <param name="status"></param>
         /// <param name="label"></param>
         /// <param name="limit">
         /// Default Value: 500000
@@ -38,9 +36,7 @@ namespace AI21
         /// </summary>
         /// <param name="name"></param>
         /// <param name="path"></param>
-        /// <param name="status">
-        /// An enumeration.
-        /// </param>
+        /// <param name="status"></param>
         /// <param name="label"></param>
         /// <param name="limit">
         /// Default Value: 500000

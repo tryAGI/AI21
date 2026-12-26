@@ -15,13 +15,13 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessage))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageRole), TypeInfoPropertyName = "AssistantMessageRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ToolCall>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCall))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ChatCompletion))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ChatCompletionResponseChoice>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ChatCompletionResponseChoice))]
@@ -68,22 +68,14 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.TopLogprobsData>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.TopLogprobsData))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ResponseFormatType), TypeInfoPropertyName = "ResponseFormatType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.SystemMessageRole), TypeInfoPropertyName = "SystemMessageRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCallType), TypeInfoPropertyName = "ToolCallType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolFunction))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolFunctionDelta))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCallDeltaStartType), TypeInfoPropertyName = "ToolCallDeltaStartType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolFunctionDeltaStart))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolMessageRole), TypeInfoPropertyName = "ToolMessageRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolParametersType), TypeInfoPropertyName = "ToolParametersType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.UserMessageRole), TypeInfoPropertyName = "UserMessageRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.AnyOf<string, int?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<string, int?>), TypeInfoPropertyName = "AnyOfStringInt322")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType), TypeInfoPropertyName = "LanguageStudioApiServerDataTypesChatToolDefinitionType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::AI21.ChatCompletion, global::System.Collections.Generic.IList<global::AI21.ChatCompletionVllmStreamingMessage>>), TypeInfoPropertyName = "AnyOfChatCompletionIListChatCompletionVllmStreamingMessage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ChatCompletionVllmStreamingMessage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageRole?), TypeInfoPropertyName = "NullableAssistantMessageRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::AI21.ChatStreamingFirstDelta, global::AI21.ChatStreamingContentDelta, global::AI21.ChatStreamingToolCallsFirstDelta, global::AI21.ChatStreamingToolCallsDelta>?), TypeInfoPropertyName = "ChatStreamingToolCallsDelta_e4c511f790af3538")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ModelName?), TypeInfoPropertyName = "NullableModelName2")]
@@ -93,14 +85,7 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<string, global::System.Collections.Generic.IList<string>>?), TypeInfoPropertyName = "NullableAnyOfStringIListString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ChatStreamingFirstDeltaRole?), TypeInfoPropertyName = "NullableChatStreamingFirstDeltaRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ResponseFormatType?), TypeInfoPropertyName = "NullableResponseFormatType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.SystemMessageRole?), TypeInfoPropertyName = "NullableSystemMessageRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCallType?), TypeInfoPropertyName = "NullableToolCallType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCallDeltaStartType?), TypeInfoPropertyName = "NullableToolCallDeltaStartType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolMessageRole?), TypeInfoPropertyName = "NullableToolMessageRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolParametersType?), TypeInfoPropertyName = "NullableToolParametersType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.UserMessageRole?), TypeInfoPropertyName = "NullableUserMessageRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<string, int?>?), TypeInfoPropertyName = "NullableAnyOfStringInt322")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType?), TypeInfoPropertyName = "NullableLanguageStudioApiServerDataTypesChatToolDefinitionType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::AI21.ChatCompletion, global::System.Collections.Generic.IList<global::AI21.ChatCompletionVllmStreamingMessage>>?), TypeInfoPropertyName = "NullableAnyOfChatCompletionIListChatCompletionVllmStreamingMessage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.ToolCall>))]
@@ -194,11 +179,7 @@ namespace AI21
             public override bool CanConvert(global::System.Type typeToConvert)
             {
                 return
-                    typeToConvert == typeof(global::AI21.AssistantMessageRole)
-
-                    || typeToConvert == typeof(global::AI21.AssistantMessageRole?)
-
-                    || typeToConvert == typeof(global::AI21.ChatRequestMessageDiscriminatorRole)
+                    typeToConvert == typeof(global::AI21.ChatRequestMessageDiscriminatorRole)
 
                     || typeToConvert == typeof(global::AI21.ChatRequestMessageDiscriminatorRole?)
 
@@ -212,51 +193,13 @@ namespace AI21
 
                     || typeToConvert == typeof(global::AI21.ResponseFormatType)
 
-                    || typeToConvert == typeof(global::AI21.ResponseFormatType?)
-
-                    || typeToConvert == typeof(global::AI21.SystemMessageRole)
-
-                    || typeToConvert == typeof(global::AI21.SystemMessageRole?)
-
-                    || typeToConvert == typeof(global::AI21.ToolCallType)
-
-                    || typeToConvert == typeof(global::AI21.ToolCallType?)
-
-                    || typeToConvert == typeof(global::AI21.ToolCallDeltaStartType)
-
-                    || typeToConvert == typeof(global::AI21.ToolCallDeltaStartType?)
-
-                    || typeToConvert == typeof(global::AI21.ToolMessageRole)
-
-                    || typeToConvert == typeof(global::AI21.ToolMessageRole?)
-
-                    || typeToConvert == typeof(global::AI21.ToolParametersType)
-
-                    || typeToConvert == typeof(global::AI21.ToolParametersType?)
-
-                    || typeToConvert == typeof(global::AI21.UserMessageRole)
-
-                    || typeToConvert == typeof(global::AI21.UserMessageRole?)
-
-                    || typeToConvert == typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType)
-
-                    || typeToConvert == typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType?);
+                    || typeToConvert == typeof(global::AI21.ResponseFormatType?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
                 global::System.Type typeToConvert,
                 global::System.Text.Json.JsonSerializerOptions options)
             {
-                if (typeToConvert == typeof(global::AI21.AssistantMessageRole))
-                {
-                    return new global::AI21.JsonConverters.AssistantMessageRoleJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.AssistantMessageRole?))
-                {
-                    return new global::AI21.JsonConverters.AssistantMessageRoleNullableJsonConverter();
-                }
-
                 if (typeToConvert == typeof(global::AI21.ChatRequestMessageDiscriminatorRole))
                 {
                     return new global::AI21.JsonConverters.ChatRequestMessageDiscriminatorRoleJsonConverter();
@@ -295,76 +238,6 @@ namespace AI21
                 if (typeToConvert == typeof(global::AI21.ResponseFormatType?))
                 {
                     return new global::AI21.JsonConverters.ResponseFormatTypeNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.SystemMessageRole))
-                {
-                    return new global::AI21.JsonConverters.SystemMessageRoleJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.SystemMessageRole?))
-                {
-                    return new global::AI21.JsonConverters.SystemMessageRoleNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolCallType))
-                {
-                    return new global::AI21.JsonConverters.ToolCallTypeJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolCallType?))
-                {
-                    return new global::AI21.JsonConverters.ToolCallTypeNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolCallDeltaStartType))
-                {
-                    return new global::AI21.JsonConverters.ToolCallDeltaStartTypeJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolCallDeltaStartType?))
-                {
-                    return new global::AI21.JsonConverters.ToolCallDeltaStartTypeNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolMessageRole))
-                {
-                    return new global::AI21.JsonConverters.ToolMessageRoleJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolMessageRole?))
-                {
-                    return new global::AI21.JsonConverters.ToolMessageRoleNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolParametersType))
-                {
-                    return new global::AI21.JsonConverters.ToolParametersTypeJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.ToolParametersType?))
-                {
-                    return new global::AI21.JsonConverters.ToolParametersTypeNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.UserMessageRole))
-                {
-                    return new global::AI21.JsonConverters.UserMessageRoleJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.UserMessageRole?))
-                {
-                    return new global::AI21.JsonConverters.UserMessageRoleNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType))
-                {
-                    return new global::AI21.JsonConverters.LanguageStudioApiServerDataTypesChatToolDefinitionTypeJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType?))
-                {
-                    return new global::AI21.JsonConverters.LanguageStudioApiServerDataTypesChatToolDefinitionTypeNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }

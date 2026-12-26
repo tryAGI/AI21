@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class Demo
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        /// ID of the demo
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -63,9 +61,7 @@ namespace AI21
         /// Initializes a new instance of the <see cref="Demo" /> class.
         /// </summary>
         /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        /// ID of the demo
         /// </param>
         /// <param name="name">
         /// Name of the demo

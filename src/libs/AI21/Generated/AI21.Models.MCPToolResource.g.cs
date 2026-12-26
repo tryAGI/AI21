@@ -12,8 +12,7 @@ namespace AI21
         /// Default Value: mcp
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.MCPToolResourceTypeJsonConverter))]
-        public global::AI21.MCPToolResourceType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         ///
@@ -66,7 +65,7 @@ namespace AI21
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public MCPToolResource(
-            global::AI21.MCPToolResourceType? type,
+            string? type,
             string? serverLabel,
             string? serverUrl,
             object? headers,

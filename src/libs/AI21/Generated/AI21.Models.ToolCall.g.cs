@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class ToolCall
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -21,8 +19,7 @@ namespace AI21
         /// Default Value: function
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.ToolCallTypeJsonConverter))]
-        public global::AI21.ToolCallType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         ///
@@ -40,11 +37,7 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="ToolCall" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
+        /// <param name="id"></param>
         /// <param name="function"></param>
         /// <param name="type">
         /// Default Value: function
@@ -55,7 +48,7 @@ namespace AI21
         public ToolCall(
             string id,
             global::AI21.ToolFunction function,
-            global::AI21.ToolCallType? type)
+            string? type)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Type = type;

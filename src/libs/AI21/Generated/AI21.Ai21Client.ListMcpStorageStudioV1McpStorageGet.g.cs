@@ -27,7 +27,7 @@ namespace AI21
             };
         partial void PrepareListMcpStorageStudioV1McpStorageGetArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref global::System.Guid? workspaceId);
+            global::System.Guid? workspaceId);
         partial void PrepareListMcpStorageStudioV1McpStorageGetRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -77,7 +77,7 @@ namespace AI21
                 client: HttpClient);
             PrepareListMcpStorageStudioV1McpStorageGetArguments(
                 httpClient: HttpClient,
-                workspaceId: ref workspaceId);
+                workspaceId: workspaceId);
 
 
             var __authorizations = global::AI21.EndPointSecurityResolver.ResolveAuthorizations(

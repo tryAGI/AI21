@@ -30,7 +30,7 @@ internal static partial class CreateMcpStorageStudioV1McpStoragePostCommandApiCo
     private static Option<global::AI21.AuthenticationType?> AuthenticationType { get; } = new(
         name: @"--authentication-type")
     {
-        Description = @"An enumeration.",
+        Description = @"",
     };
 
     private static Option<string?> AuthHeaderName { get; } = new(
@@ -145,20 +145,12 @@ internal static partial class CreateMcpStorageStudioV1McpStoragePostCommandApiCo
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 
-                                if (!await CliRuntime.TryWriteOutputDirectoryAsync(
-                                        parseResult,
-                                        response,
-                                        global::AI21.SourceGenerationContext.Default,
-                                        @"AllowedTools",
-                                        cancellationToken).ConfigureAwait(false))
-                                {
                                 await CliRuntime.WriteResponseAsync(
                                     parseResult,
                                     response,
                                     global::AI21.SourceGenerationContext.Default,
                                     FormatResponse,
                                     cancellationToken).ConfigureAwait(false);
-                                }
             }, cancellationToken).ConfigureAwait(false));
         CustomizeCommand(ref command);
         return command;
