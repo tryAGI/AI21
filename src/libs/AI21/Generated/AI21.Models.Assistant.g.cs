@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class Assistant
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -100,13 +98,13 @@ namespace AI21
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
-        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? Tools { get; set; }
+        public global::System.Collections.Generic.IList<global::AI21.ToolDefinitionOutput>? Tools { get; set; }
 
         /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("requirements")]
-        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? Requirements { get; set; }
+        public global::System.Collections.Generic.IList<global::AI21.RequirementOutput>? Requirements { get; set; }
 
         /// <summary>
         /// Default Value: medium
@@ -175,11 +173,7 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="Assistant" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
+        /// <param name="id"></param>
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>
         /// <param name="object"></param>
@@ -230,8 +224,8 @@ namespace AI21
             string? avatar,
             bool? isArchived,
             global::AI21.AnyOf<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<string>>? models,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? tools,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? requirements,
+            global::System.Collections.Generic.IList<global::AI21.ToolDefinitionOutput>? tools,
+            global::System.Collections.Generic.IList<global::AI21.RequirementOutput>? requirements,
             global::AI21.BudgetLevel? budget,
             global::AI21.Visibility? visibility,
             global::AI21.AssistantType? assistantType,

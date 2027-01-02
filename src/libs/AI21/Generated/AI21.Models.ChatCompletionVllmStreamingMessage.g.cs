@@ -4,28 +4,26 @@
 namespace AI21
 {
     /// <summary>
-    /// Returned for streaming messages. Non-streaming responses return `ChatCompletion`.
+    ///
     /// </summary>
     public sealed partial class ChatCompletionVllmStreamingMessage
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
 
         /// <summary>
-        /// The message
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("choices")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.Collections.Generic.IList<global::AI21.ChatCompletionResponseDeltaChoice> Choices { get; set; }
 
         /// <summary>
-        /// Included in the last message only. Total token counts for the message.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("usage")]
         public global::AI21.UsageInfo? Usage { get; set; }
@@ -45,17 +43,9 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="ChatCompletionVllmStreamingMessage" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
-        /// <param name="choices">
-        /// The message
-        /// </param>
-        /// <param name="usage">
-        /// Included in the last message only. Total token counts for the message.
-        /// </param>
+        /// <param name="id"></param>
+        /// <param name="choices"></param>
+        /// <param name="usage"></param>
         /// <param name="meta"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

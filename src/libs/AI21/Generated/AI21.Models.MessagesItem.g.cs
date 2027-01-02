@@ -55,9 +55,9 @@ namespace AI21
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::AI21.AssistantMessage? Assistant { get; init; }
+        public global::AI21.AssistantMessageInput? Assistant { get; init; }
 #else
-        public global::AI21.AssistantMessage? Assistant { get; }
+        public global::AI21.AssistantMessageInput? Assistant { get; }
 #endif
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace AI21
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::AI21.AssistantMessage? value)
+            out global::AI21.AssistantMessageInput? value)
         {
             value = Assistant;
             return IsAssistant;
@@ -84,7 +84,7 @@ namespace AI21
         /// <summary>
         ///
         /// </summary>
-        public global::AI21.AssistantMessage PickAssistant() => Assistant is { } value
+        public global::AI21.AssistantMessageInput PickAssistant() => Assistant is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Assistant' but the value was {ToString()}.");
 
@@ -187,17 +187,17 @@ namespace AI21
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator MessagesItem(global::AI21.AssistantMessage value) => new MessagesItem((global::AI21.AssistantMessage?)value);
+        public static implicit operator MessagesItem(global::AI21.AssistantMessageInput value) => new MessagesItem((global::AI21.AssistantMessageInput?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::AI21.AssistantMessage?(MessagesItem @this) => @this.Assistant;
+        public static implicit operator global::AI21.AssistantMessageInput?(MessagesItem @this) => @this.Assistant;
 
         /// <summary>
         ///
         /// </summary>
-        public MessagesItem(global::AI21.AssistantMessage? value)
+        public MessagesItem(global::AI21.AssistantMessageInput? value)
         {
             Assistant = value;
         }
@@ -205,7 +205,7 @@ namespace AI21
         /// <summary>
         ///
         /// </summary>
-        public static MessagesItem FromAssistant(global::AI21.AssistantMessage? value) => new MessagesItem(value);
+        public static MessagesItem FromAssistant(global::AI21.AssistantMessageInput? value) => new MessagesItem(value);
 
         /// <summary>
         ///
@@ -259,7 +259,7 @@ namespace AI21
         public MessagesItem(
             global::AI21.ChatRequestMessageDiscriminatorRole? role,
             global::AI21.UserMessage? user,
-            global::AI21.AssistantMessage? assistant,
+            global::AI21.AssistantMessageInput? assistant,
             global::AI21.ToolMessage? tool,
             global::AI21.SystemMessage? system
             )
@@ -305,7 +305,7 @@ namespace AI21
         /// </summary>
         public TResult? Match<TResult>(
             global::System.Func<global::AI21.UserMessage, TResult>? user = null,
-            global::System.Func<global::AI21.AssistantMessage, TResult>? assistant = null,
+            global::System.Func<global::AI21.AssistantMessageInput, TResult>? assistant = null,
             global::System.Func<global::AI21.ToolMessage, TResult>? tool = null,
             global::System.Func<global::AI21.SystemMessage, TResult>? system = null,
             bool validate = true)
@@ -341,7 +341,7 @@ namespace AI21
         public void Match(
             global::System.Action<global::AI21.UserMessage>? user = null,
 
-            global::System.Action<global::AI21.AssistantMessage>? assistant = null,
+            global::System.Action<global::AI21.AssistantMessageInput>? assistant = null,
 
             global::System.Action<global::AI21.ToolMessage>? tool = null,
 
@@ -376,7 +376,7 @@ namespace AI21
         /// </summary>
         public void Switch(
             global::System.Action<global::AI21.UserMessage>? user = null,
-            global::System.Action<global::AI21.AssistantMessage>? assistant = null,
+            global::System.Action<global::AI21.AssistantMessageInput>? assistant = null,
             global::System.Action<global::AI21.ToolMessage>? tool = null,
             global::System.Action<global::AI21.SystemMessage>? system = null,
             bool validate = true)
@@ -414,7 +414,7 @@ namespace AI21
                 User,
                 typeof(global::AI21.UserMessage),
                 Assistant,
-                typeof(global::AI21.AssistantMessage),
+                typeof(global::AI21.AssistantMessageInput),
                 Tool,
                 typeof(global::AI21.ToolMessage),
                 System,
@@ -436,7 +436,7 @@ namespace AI21
         {
             return
                 global::System.Collections.Generic.EqualityComparer<global::AI21.UserMessage?>.Default.Equals(User, other.User) &&
-                global::System.Collections.Generic.EqualityComparer<global::AI21.AssistantMessage?>.Default.Equals(Assistant, other.Assistant) &&
+                global::System.Collections.Generic.EqualityComparer<global::AI21.AssistantMessageInput?>.Default.Equals(Assistant, other.Assistant) &&
                 global::System.Collections.Generic.EqualityComparer<global::AI21.ToolMessage?>.Default.Equals(Tool, other.Tool) &&
                 global::System.Collections.Generic.EqualityComparer<global::AI21.SystemMessage?>.Default.Equals(System, other.System)
                 ;

@@ -32,7 +32,7 @@ namespace AI21
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
-        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? Tools { get; set; }
+        public global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? Tools { get; set; }
 
         /// <summary>
         ///
@@ -50,7 +50,6 @@ namespace AI21
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("budget")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.CreateMaestroRunsPayloadBudgetJsonConverter))]
         public global::AI21.CreateMaestroRunsPayloadBudget? Budget { get; set; }
 
         /// <summary>
@@ -87,7 +86,6 @@ namespace AI21
         /// Default Value: main
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("variant")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.CreateMaestroRunsPayloadVariantJsonConverter))]
         public global::AI21.CreateMaestroRunsPayloadVariant? Variant { get; set; }
 
         /// <summary>
@@ -110,11 +108,6 @@ namespace AI21
         public string? SystemPrompt { get; set; }
 
         /// <summary>
-        /// Whether or not to stream the result one token at a time using<br/>
-        /// [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).<br/>
-        /// This can be useful when waiting for long results where a long wait time for an<br/>
-        /// answer can be problematic, such as a chatbot. If set to `True`, then `n` must<br/>
-        /// be 1. A streaming response is different than the non-streaming response.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("stream")]
@@ -156,11 +149,6 @@ namespace AI21
         /// </param>
         /// <param name="systemPrompt"></param>
         /// <param name="stream">
-        /// Whether or not to stream the result one token at a time using<br/>
-        /// [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).<br/>
-        /// This can be useful when waiting for long results where a long wait time for an<br/>
-        /// answer can be problematic, such as a chatbot. If set to `True`, then `n` must<br/>
-        /// be 1. A streaming response is different than the non-streaming response.<br/>
         /// Default Value: false
         /// </param>
 #if NET7_0_OR_GREATER
@@ -170,7 +158,7 @@ namespace AI21
             global::AI21.AnyOf<global::System.Collections.Generic.IList<global::AI21.Message>, string> input,
             object? outputType,
             global::System.Collections.Generic.IList<string>? models,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? tools,
+            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? tools,
             object? context,
             global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineRequirement>? requirements,
             global::AI21.CreateMaestroRunsPayloadBudget? budget,

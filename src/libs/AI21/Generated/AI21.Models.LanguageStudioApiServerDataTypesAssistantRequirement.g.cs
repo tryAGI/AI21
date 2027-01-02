@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class LanguageStudioApiServerDataTypesAssistantRequirement
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         public string? Id { get; set; }
@@ -43,11 +41,7 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="LanguageStudioApiServerDataTypesAssistantRequirement" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
+        /// <param name="id"></param>
         /// <param name="title"></param>
         /// <param name="description"></param>
         /// <param name="type"></param>

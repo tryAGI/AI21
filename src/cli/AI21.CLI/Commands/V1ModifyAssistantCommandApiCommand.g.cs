@@ -28,7 +28,7 @@ internal static partial class V1ModifyAssistantCommandApiCommand
     private static Option<global::AI21.RunOptimization?> Optimization { get; } = new(
         name: @"--optimization")
     {
-        Description = @"An enumeration.",
+        Description = @"",
     };
 
     private static Option<string?> Avatar { get; } = new(
@@ -47,7 +47,7 @@ internal static partial class V1ModifyAssistantCommandApiCommand
         Description = @"",
     };
 
-    private static Option<global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>?> Tools { get; } = new(
+    private static Option<global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>?> Tools { get; } = new(
         name: @"--tools")
     {
         Description = @"",
@@ -62,13 +62,13 @@ internal static partial class V1ModifyAssistantCommandApiCommand
     private static Option<global::AI21.BudgetLevel?> Budget { get; } = new(
         name: @"--budget")
     {
-        Description = @"An enumeration.",
+        Description = @"",
     };
 
     private static Option<global::AI21.Visibility?> Visibility { get; } = new(
         name: @"--visibility")
     {
-        Description = @"An enumeration.",
+        Description = @"",
     };
 
     private static Option<global::AI21.ModifyAssistantRequestResponseLanguage?> ResponseLanguage { get; } = new(

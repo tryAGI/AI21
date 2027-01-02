@@ -22,7 +22,7 @@ internal static partial class LibraryManagementV1LibraryManagementCommandApiComm
     private static Option<global::AI21.FileStatus?> Status { get; } = new(
         name: @"--status")
     {
-        Description = @"An enumeration.",
+        Description = @"",
     };
 
     private static Option<global::System.Collections.Generic.IList<string>?> Label { get; } = new(

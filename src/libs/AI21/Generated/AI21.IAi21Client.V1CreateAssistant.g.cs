@@ -57,7 +57,7 @@ namespace AI21
             string? optimization = default,
             string? avatar = default,
             global::System.Collections.Generic.IList<string>? models = default,
-            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>? tools = default,
+            global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>? tools = default,
             global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>? requirements = default,
             global::AI21.BudgetLevel? budget = default,
             global::AI21.AssistantType? assistantType = default,

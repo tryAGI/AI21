@@ -7,7 +7,19 @@ namespace AI21.CLI.Commands;
 
 internal static partial class SecretsV1SecretStorageCommandApiCommand
 {
+    private static Option<string> SecretName { get; } = new(
+        name: @"--secret-name")
+    {
+        Description = @"",
+        Required = true,
+    };
 
+    private static Option<string> SecretValue { get; } = new(
+        name: @"--secret-value")
+    {
+        Description = @"",
+        Required = true,
+    };
 
                     private static string FormatResponse(ParseResult parseResult, string value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
@@ -33,19 +45,22 @@ internal static partial class SecretsV1SecretStorageCommandApiCommand
 
     public static Command Create(string? commandName = null)
     {
-        var command = new Command(commandName ?? @"v1-secret-storage", @"Get Secret List");
-
+        var command = new Command(commandName ?? @"v1-secret-storage", @"Save Secret");
+                        command.Options.Add(SecretName);
+                        command.Options.Add(SecretValue);
 
 
         command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
             await CliRuntime.RunAsync(async () =>
             {
-
+                        var secretName = parseResult.GetRequiredValue(SecretName);
+                        var secretValue = parseResult.GetRequiredValue(SecretValue);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
                                 var response = await client.Secrets.V1SecretStorageAsync(
-
+                                    secretName: secretName,
+                                    secretValue: secretValue,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 

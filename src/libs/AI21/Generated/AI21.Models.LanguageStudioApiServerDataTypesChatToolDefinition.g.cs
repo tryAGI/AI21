@@ -11,9 +11,9 @@ namespace AI21
         /// <summary>
         ///
         /// </summary>
+        /// <default>"function"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesChatToolDefinitionTypeJsonConverter))]
-        public global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType Type { get; set; }
+        public string Type { get; set; } = "function";
 
         /// <summary>
         ///
@@ -38,7 +38,7 @@ namespace AI21
 #endif
         public LanguageStudioApiServerDataTypesChatToolDefinition(
             global::AI21.FunctionToolDefinition function,
-            global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType type)
+            string type = "function")
         {
             this.Type = type;
             this.Function = function ?? throw new global::System.ArgumentNullException(nameof(function));
@@ -49,6 +49,18 @@ namespace AI21
         /// </summary>
         public LanguageStudioApiServerDataTypesChatToolDefinition()
         {
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="LanguageStudioApiServerDataTypesChatToolDefinition"/> from its single non-const required field,
+        /// hardcoding any const discriminator fields.
+        /// </summary>
+        public static LanguageStudioApiServerDataTypesChatToolDefinition FromFunction(global::AI21.FunctionToolDefinition function)
+        {
+            return new LanguageStudioApiServerDataTypesChatToolDefinition
+            {
+                Function = function,
+            };
         }
 
     }
