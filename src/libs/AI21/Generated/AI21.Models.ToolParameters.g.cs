@@ -13,8 +13,7 @@ namespace AI21
         /// Default Value: object
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.ToolParametersTypeJsonConverter))]
-        public global::AI21.ToolParametersType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         ///
@@ -51,7 +50,7 @@ namespace AI21
 #endif
         public ToolParameters(
             object properties,
-            global::AI21.ToolParametersType? type,
+            string? type,
             global::System.Collections.Generic.IList<string>? required)
         {
             this.Type = type;

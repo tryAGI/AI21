@@ -26,7 +26,7 @@ internal static partial class V1MaestroRunCommandApiCommand
         Description = @"",
     };
 
-    private static Option<global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>?> Tools { get; } = new(
+    private static Option<global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>?> Tools { get; } = new(
         name: @"--tools")
     {
         Description = @"",
@@ -100,12 +100,7 @@ internal static partial class V1MaestroRunCommandApiCommand
 
     private static Option<bool?> Stream { get; } = CliRuntime.CreateNullableBoolOption(
         name: @"--stream",
-        description: @"Whether or not to stream the result one token at a time using
-[server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
-This can be useful when waiting for long results where a long wait time for an
-answer can be problematic, such as a chatbot. If set to `True`, then `n` must
-be 1. A streaming response is different than the non-streaming response.
-");
+        description: @"");
       private static Option<string?> RequestInput { get; } = new(@"--request-input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",

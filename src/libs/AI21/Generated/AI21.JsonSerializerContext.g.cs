@@ -15,10 +15,6 @@ namespace AI21
 
             typeof(global::AI21.JsonConverters.AssistantResponseLanguageNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.AssistantMessageRoleJsonConverter),
-
-            typeof(global::AI21.JsonConverters.AssistantMessageRoleNullableJsonConverter),
-
             typeof(global::AI21.JsonConverters.AssistantTypeJsonConverter),
 
             typeof(global::AI21.JsonConverters.AssistantTypeNullableJsonConverter),
@@ -59,17 +55,21 @@ namespace AI21
 
             typeof(global::AI21.JsonConverters.DemoVisibilityNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.FileSearchToolResourceTypeJsonConverter),
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceInputLabelsFilterModeJsonConverter),
 
-            typeof(global::AI21.JsonConverters.FileSearchToolResourceTypeNullableJsonConverter),
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceInputLabelsFilterModeNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.FileSearchToolResourceLabelsFilterModeJsonConverter),
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceInputResponseLanguageJsonConverter),
 
-            typeof(global::AI21.JsonConverters.FileSearchToolResourceLabelsFilterModeNullableJsonConverter),
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceInputResponseLanguageNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.FileSearchToolResourceResponseLanguageJsonConverter),
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceOutputLabelsFilterModeJsonConverter),
 
-            typeof(global::AI21.JsonConverters.FileSearchToolResourceResponseLanguageNullableJsonConverter),
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceOutputLabelsFilterModeNullableJsonConverter),
+
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceOutputResponseLanguageJsonConverter),
+
+            typeof(global::AI21.JsonConverters.FileSearchToolResourceOutputResponseLanguageNullableJsonConverter),
 
             typeof(global::AI21.JsonConverters.FileStatusJsonConverter),
 
@@ -78,18 +78,6 @@ namespace AI21
             typeof(global::AI21.JsonConverters.GenerateAssistantResponseResponseLanguageJsonConverter),
 
             typeof(global::AI21.JsonConverters.GenerateAssistantResponseResponseLanguageNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.HTTPToolFunctionParametersTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.HTTPToolFunctionParametersTypeNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.HTTPToolResourceTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.HTTPToolResourceTypeNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.MCPToolResourceTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.MCPToolResourceTypeNullableJsonConverter),
 
             typeof(global::AI21.JsonConverters.MaestroRunResultStatusJsonConverter),
 
@@ -123,55 +111,29 @@ namespace AI21
 
             typeof(global::AI21.JsonConverters.RunOptimizationNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.SystemMessageRoleJsonConverter),
+            typeof(global::AI21.JsonConverters.ToolDefinitionOutputDiscriminatorTypeJsonConverter),
 
-            typeof(global::AI21.JsonConverters.SystemMessageRoleNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolCallTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolCallTypeNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolCallDeltaStartTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolCallDeltaStartTypeNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolMessageRoleJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolMessageRoleNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolParametersTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.ToolParametersTypeNullableJsonConverter),
+            typeof(global::AI21.JsonConverters.ToolDefinitionOutputDiscriminatorTypeNullableJsonConverter),
 
             typeof(global::AI21.JsonConverters.UploadModeJsonConverter),
 
             typeof(global::AI21.JsonConverters.UploadModeNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.UserMessageRoleJsonConverter),
-
-            typeof(global::AI21.JsonConverters.UserMessageRoleNullableJsonConverter),
-
             typeof(global::AI21.JsonConverters.VisibilityJsonConverter),
 
             typeof(global::AI21.JsonConverters.VisibilityNullableJsonConverter),
 
-            typeof(global::AI21.JsonConverters.WebSearchToolResourceTypeJsonConverter),
+            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInputDiscriminatorTypeJsonConverter),
 
-            typeof(global::AI21.JsonConverters.WebSearchToolResourceTypeNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesChatToolDefinitionTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesChatToolDefinitionTypeNullableJsonConverter),
-
-            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionDiscriminatorTypeJsonConverter),
-
-            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionDiscriminatorTypeNullableJsonConverter),
+            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInputDiscriminatorTypeNullableJsonConverter),
 
             typeof(global::AI21.JsonConverters.MessagesItemJsonConverter),
 
             typeof(global::AI21.JsonConverters.QueryFilterJsonConverter),
 
-            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionJsonConverter),
+            typeof(global::AI21.JsonConverters.ToolDefinitionOutputJsonConverter),
+
+            typeof(global::AI21.JsonConverters.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInputJsonConverter),
 
             typeof(global::AI21.JsonConverters.AnyOfJsonConverter<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<string>>),
 
@@ -199,6 +161,7 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AgentCreate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AgentOptimization))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
@@ -209,10 +172,10 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.Assistant))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::System.Collections.Generic.IList<global::System.Guid>, global::System.Collections.Generic.IList<string>>), TypeInfoPropertyName = "AnyOfIListGuidIListString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::System.Guid>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition), TypeInfoPropertyName = "LanguageStudioApiServerDataTypesExecutionEngineToolDefinition2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ToolDefinitionOutput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolDefinitionOutput), TypeInfoPropertyName = "ToolDefinitionOutput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.RequirementOutput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.RequirementOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.BudgetLevel), TypeInfoPropertyName = "BudgetLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.Visibility), TypeInfoPropertyName = "Visibility2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantType), TypeInfoPropertyName = "AssistantType2")]
@@ -220,12 +183,11 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.StarterQuestion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.StarterQuestion))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WorkflowConfig))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantBasicInfo))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessage))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageRole), TypeInfoPropertyName = "AssistantMessageRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ToolCall>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCall))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantMessageOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantRoute))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AssistantsByMcpResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.AssistantBasicInfo>))]
@@ -282,6 +244,10 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ConfigSchemaOut))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<object>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.CreateAssistantRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput), TypeInfoPropertyName = "LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.CreateMCPStorageRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.CreateMaestroRunsPayload))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::System.Collections.Generic.IList<global::AI21.Message>, string>), TypeInfoPropertyName = "AnyOfIListMessageString2")]
@@ -311,12 +277,14 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.DownloadModifiedDocumentRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResource))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceType), TypeInfoPropertyName = "FileSearchToolResourceType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceLabelsFilterMode), TypeInfoPropertyName = "FileSearchToolResourceLabelsFilterMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.QueryFilter), TypeInfoPropertyName = "QueryFilter2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceInput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceInputLabelsFilterMode), TypeInfoPropertyName = "FileSearchToolResourceInputLabelsFilterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.QueryFilter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.RetrievalStrategy), TypeInfoPropertyName = "RetrievalStrategy2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceResponseLanguage), TypeInfoPropertyName = "FileSearchToolResourceResponseLanguage2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceInputResponseLanguage), TypeInfoPropertyName = "FileSearchToolResourceInputResponseLanguage2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceOutputLabelsFilterMode), TypeInfoPropertyName = "FileSearchToolResourceOutputLabelsFilterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileSearchToolResourceOutputResponseLanguage), TypeInfoPropertyName = "FileSearchToolResourceOutputResponseLanguage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FileStatus), TypeInfoPropertyName = "FileStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FilesUpdateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.FunctionToolDefinition))]
@@ -325,13 +293,13 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.GenerateAssistantResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.GenerateAssistantResponseResponseLanguage), TypeInfoPropertyName = "GenerateAssistantResponseResponseLanguage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolEndpoint))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolFunction))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolFunctionInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolFunctionParameters))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolFunctionOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolFunctionParamProperties))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolFunctionParametersType), TypeInfoPropertyName = "HTTPToolFunctionParametersType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::AI21.HTTPToolFunctionParamProperties>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolResource))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolResourceType), TypeInfoPropertyName = "HTTPToolResourceType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolResourceInput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPToolResourceOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.HTTPValidationError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ValidationError>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ValidationError))]
@@ -351,13 +319,11 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.Plan))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ListRoutesResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.AssistantRoute>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.LogprobsData>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LogprobsData))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.TopLogprobsData>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.TopLogprobsData))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.MCPToolResource))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.MCPToolResourceType), TypeInfoPropertyName = "MCPToolResourceType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.MaestroRunError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.MaestroRunResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.MaestroRunResultStatus), TypeInfoPropertyName = "MaestroRunResultStatus2")]
@@ -382,23 +348,18 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.RunAssistantRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.RunAssistantRequestResponseLanguage), TypeInfoPropertyName = "RunAssistantRequestResponseLanguage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.SecretResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.SystemMessageRole), TypeInfoPropertyName = "SystemMessageRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCallType), TypeInfoPropertyName = "ToolCallType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolFunction))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolFunctionDelta))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolCallDeltaStartType), TypeInfoPropertyName = "ToolCallDeltaStartType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolFunctionDeltaStart))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolMessageRole), TypeInfoPropertyName = "ToolMessageRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolParametersType), TypeInfoPropertyName = "ToolParametersType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WebSearchToolResource))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolDefinitionOutputDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ToolDefinitionOutputDiscriminatorType), TypeInfoPropertyName = "ToolDefinitionOutputDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.UpdateMCPStorageRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.UpdateRoutePayload))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.UpdateSecretPayload))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.UserMessageRole), TypeInfoPropertyName = "UserMessageRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.AnyOf<string, int?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<string, int?>), TypeInfoPropertyName = "AnyOfStringInt322")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.ValidationResult))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WebSearchToolResource))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WebSearchToolResourceType), TypeInfoPropertyName = "WebSearchToolResourceType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WebsiteConnectorCreateConfigPayload))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WebsiteConnectorIngestUrlPayload))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WebsiteConnectorIngestWebsitePayload))]
@@ -407,9 +368,8 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WorkspaceModelUpdate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.WorkspaceModelsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.WorkspaceModelResponse>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesChatToolDefinitionType), TypeInfoPropertyName = "LanguageStudioApiServerDataTypesChatToolDefinitionType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionDiscriminator))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionDiscriminatorType), TypeInfoPropertyName = "LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInputDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInputDiscriminatorType), TypeInfoPropertyName = "LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInputDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::AI21.ChatCompletion, global::System.Collections.Generic.IList<global::AI21.ChatCompletionVllmStreamingMessage>>), TypeInfoPropertyName = "AnyOfChatCompletionIListChatCompletionVllmStreamingMessage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.ChatCompletionVllmStreamingMessage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::AI21.FileResponse>))]
@@ -424,8 +384,8 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::System.Collections.Generic.List<global::System.Guid>, global::System.Collections.Generic.List<string>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Guid>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinition>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.ToolDefinitionOutput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.RequirementOutput>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.StarterQuestion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.ToolCall>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.AssistantBasicInfo>))]
@@ -438,6 +398,8 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.DocumentSchema>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.ToolCallDelta>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.ToolCallDeltaStart>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineToolDefinitionInput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.LanguageStudioApiServerDataTypesAssistantRequirement>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::AI21.AnyOf<global::System.Collections.Generic.List<global::AI21.Message>, string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.Message>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.LanguageStudioApiServerDataTypesExecutionEngineRequirement>))]
@@ -448,7 +410,6 @@ namespace AI21
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.MCPStorageResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.Plan>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.AssistantRoute>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<object>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.LogprobsData>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.TopLogprobsData>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::AI21.OrgSchema>))]

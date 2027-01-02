@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class MCPStorageResponse
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -52,10 +50,9 @@ namespace AI21
         public required global::System.Guid UserId { get; set; }
 
         /// <summary>
-        /// An enumeration.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("authentication_type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.AuthenticationTypeJsonConverter))]
         public global::AI21.AuthenticationType? AuthenticationType { get; set; }
 
         /// <summary>
@@ -85,19 +82,13 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="MCPStorageResponse" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
+        /// <param name="id"></param>
         /// <param name="serverUrl"></param>
         /// <param name="serverLabel"></param>
         /// <param name="organizationId"></param>
         /// <param name="userId"></param>
         /// <param name="workspaceId"></param>
-        /// <param name="authenticationType">
-        /// An enumeration.
-        /// </param>
+        /// <param name="authenticationType"></param>
         /// <param name="authHeaderName"></param>
         /// <param name="authSecretKey"></param>
         /// <param name="allowedTools"></param>

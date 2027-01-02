@@ -9,9 +9,7 @@ namespace AI21
     public sealed partial class ToolCallDeltaStart
     {
         /// <summary>
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -27,9 +25,9 @@ namespace AI21
         /// <summary>
         ///
         /// </summary>
+        /// <default>"function"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::AI21.JsonConverters.ToolCallDeltaStartTypeJsonConverter))]
-        public global::AI21.ToolCallDeltaStartType Type { get; set; }
+        public string Type { get; set; } = "function";
 
         /// <summary>
         ///
@@ -47,11 +45,7 @@ namespace AI21
         /// <summary>
         /// Initializes a new instance of the <see cref="ToolCallDeltaStart" /> class.
         /// </summary>
-        /// <param name="id">
-        /// A unique ID for the request (not the message). Repeated identical requests<br/>
-        /// get different IDs. However, for a streaming response, the ID will be the same<br/>
-        /// for all responses in the stream.
-        /// </param>
+        /// <param name="id"></param>
         /// <param name="index"></param>
         /// <param name="function"></param>
         /// <param name="type"></param>
@@ -62,7 +56,7 @@ namespace AI21
             string id,
             int index,
             global::AI21.ToolFunctionDeltaStart function,
-            global::AI21.ToolCallDeltaStartType type)
+            string type = "function")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Index = index;

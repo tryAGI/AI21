@@ -4,7 +4,7 @@
 namespace AI21
 {
     /// <summary>
-    /// Default Value: main
+    ///
     /// </summary>
     public enum CreateMaestroRunsPayloadVariant
     {

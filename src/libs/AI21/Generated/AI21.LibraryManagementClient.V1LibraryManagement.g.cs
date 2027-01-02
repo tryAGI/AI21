@@ -31,8 +31,8 @@ namespace AI21
             ref string? path,
             ref global::AI21.FileStatus? status,
             global::System.Collections.Generic.IList<string>? label,
-            ref int? limit,
-            ref int? offset);
+            int? limit,
+            int? offset);
         partial void PrepareV1LibraryManagementRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -58,9 +58,7 @@ namespace AI21
         /// </summary>
         /// <param name="name"></param>
         /// <param name="path"></param>
-        /// <param name="status">
-        /// An enumeration.
-        /// </param>
+        /// <param name="status"></param>
         /// <param name="label"></param>
         /// <param name="limit">
         /// Default Value: 500000
@@ -99,9 +97,7 @@ namespace AI21
         /// </summary>
         /// <param name="name"></param>
         /// <param name="path"></param>
-        /// <param name="status">
-        /// An enumeration.
-        /// </param>
+        /// <param name="status"></param>
         /// <param name="label"></param>
         /// <param name="limit">
         /// Default Value: 500000
@@ -128,8 +124,8 @@ namespace AI21
                 path: ref path,
                 status: ref status,
                 label: label,
-                limit: ref limit,
-                offset: ref offset);
+                limit: limit,
+                offset: offset);
 
 
             var __authorizations = global::AI21.EndPointSecurityResolver.ResolveAuthorizations(
@@ -247,7 +243,7 @@ namespace AI21
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::AI21.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -288,6 +284,26 @@ namespace AI21
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::AI21.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&

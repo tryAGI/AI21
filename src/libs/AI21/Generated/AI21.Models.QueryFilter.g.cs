@@ -50,75 +50,38 @@ namespace AI21
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>? LogicalOperator { get; init; }
+        public global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? QueryFilterVariant2 { get; init; }
 #else
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>? LogicalOperator { get; }
+        public global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? QueryFilterVariant2 { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(LogicalOperator))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(QueryFilterVariant2))]
 #endif
-        public bool IsLogicalOperator => LogicalOperator != null;
+        public bool IsQueryFilterVariant2 => QueryFilterVariant2 != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickLogicalOperator(
-#if NET6_0_OR_GREATER
-            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-#endif
-            out global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>? value)
-        {
-            value = LogicalOperator;
-            return IsLogicalOperator;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>> PickLogicalOperator() => LogicalOperator is { } value
-            ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'LogicalOperator' but the value was {ToString()}.");
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        public global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? QueryFilterVariant3 { get; init; }
-#else
-        public global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? QueryFilterVariant3 { get; }
-#endif
-
-        /// <summary>
-        ///
-        /// </summary>
-#if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(QueryFilterVariant3))]
-#endif
-        public bool IsQueryFilterVariant3 => QueryFilterVariant3 != null;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public bool TryPickQueryFilterVariant3(
+        public bool TryPickQueryFilterVariant2(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
             out global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? value)
         {
-            value = QueryFilterVariant3;
-            return IsQueryFilterVariant3;
+            value = QueryFilterVariant2;
+            return IsQueryFilterVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator> PickQueryFilterVariant3() => QueryFilterVariant3 is { } value
+        public global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator> PickQueryFilterVariant2() => QueryFilterVariant2 is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'QueryFilterVariant3' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'QueryFilterVariant2' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -145,69 +108,43 @@ namespace AI21
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator QueryFilter(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>> value) => new QueryFilter((global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>?)value);
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static implicit operator global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>?(QueryFilter @this) => @this.LogicalOperator;
-
-        /// <summary>
-        ///
-        /// </summary>
-        public QueryFilter(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>? value)
-        {
-            LogicalOperator = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public static QueryFilter FromLogicalOperator(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>? value) => new QueryFilter(value);
-
-        /// <summary>
-        ///
-        /// </summary>
         public static implicit operator QueryFilter(global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator> value) => new QueryFilter((global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>?(QueryFilter @this) => @this.QueryFilterVariant3;
+        public static implicit operator global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>?(QueryFilter @this) => @this.QueryFilterVariant2;
 
         /// <summary>
         ///
         /// </summary>
         public QueryFilter(global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? value)
         {
-            QueryFilterVariant3 = value;
+            QueryFilterVariant2 = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static QueryFilter FromQueryFilterVariant3(global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? value) => new QueryFilter(value);
+        public static QueryFilter FromQueryFilterVariant2(global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? value) => new QueryFilter(value);
 
         /// <summary>
         ///
         /// </summary>
         public QueryFilter(
             global::AI21.ComparisonOperator? comparisonOperator,
-            global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>? logicalOperator,
-            global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? queryFilterVariant3
+            global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>? queryFilterVariant2
             )
         {
             ComparisonOperator = comparisonOperator;
-            LogicalOperator = logicalOperator;
-            QueryFilterVariant3 = queryFilterVariant3;
+            QueryFilterVariant2 = queryFilterVariant2;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
-            QueryFilterVariant3 as object ??
-            LogicalOperator as object ??
+            QueryFilterVariant2 as object ??
             ComparisonOperator as object
             ;
 
@@ -216,8 +153,7 @@ namespace AI21
         /// </summary>
         public override string? ToString() =>
             ComparisonOperator?.ToString() ??
-            LogicalOperator?.ToString() ??
-            QueryFilterVariant3?.ToString()
+            QueryFilterVariant2?.ToString()
             ;
 
         /// <summary>
@@ -225,7 +161,7 @@ namespace AI21
         /// </summary>
         public bool Validate()
         {
-            return IsComparisonOperator || IsLogicalOperator || IsQueryFilterVariant3;
+            return IsComparisonOperator || IsQueryFilterVariant2;
         }
 
         /// <summary>
@@ -233,8 +169,7 @@ namespace AI21
         /// </summary>
         public TResult? Match<TResult>(
             global::System.Func<global::AI21.ComparisonOperator, TResult>? comparisonOperator = null,
-            global::System.Func<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>, TResult>? logicalOperator = null,
-            global::System.Func<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>, TResult>? queryFilterVariant3 = null,
+            global::System.Func<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>, TResult>? queryFilterVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -246,13 +181,9 @@ namespace AI21
             {
                 return comparisonOperator(__value0);
             }
-            else if (LogicalOperator is { } __value1 && logicalOperator != null)
+            else if (QueryFilterVariant2 is { } __value1 && queryFilterVariant2 != null)
             {
-                return logicalOperator(__value1);
-            }
-            else if (QueryFilterVariant3 is { } __value2 && queryFilterVariant3 != null)
-            {
-                return queryFilterVariant3(__value2);
+                return queryFilterVariant2(__value1);
             }
 
             return default(TResult);
@@ -264,9 +195,7 @@ namespace AI21
         public void Match(
             global::System.Action<global::AI21.ComparisonOperator>? comparisonOperator = null,
 
-            global::System.Action<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>>? logicalOperator = null,
-
-            global::System.Action<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>>? queryFilterVariant3 = null,
+            global::System.Action<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>>? queryFilterVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -278,13 +207,9 @@ namespace AI21
             {
                 comparisonOperator?.Invoke(__value0);
             }
-            else if (LogicalOperator is { } __value1)
+            else if (QueryFilterVariant2 is { } __value1)
             {
-                logicalOperator?.Invoke(__value1);
-            }
-            else if (QueryFilterVariant3 is { } __value2)
-            {
-                queryFilterVariant3?.Invoke(__value2);
+                queryFilterVariant2?.Invoke(__value1);
             }
         }
 
@@ -293,8 +218,7 @@ namespace AI21
         /// </summary>
         public void Switch(
             global::System.Action<global::AI21.ComparisonOperator>? comparisonOperator = null,
-            global::System.Action<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>>? logicalOperator = null,
-            global::System.Action<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>>? queryFilterVariant3 = null,
+            global::System.Action<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>>? queryFilterVariant2 = null,
             bool validate = true)
         {
             if (validate)
@@ -306,13 +230,9 @@ namespace AI21
             {
                 comparisonOperator?.Invoke(__value0);
             }
-            else if (LogicalOperator is { } __value1)
+            else if (QueryFilterVariant2 is { } __value1)
             {
-                logicalOperator?.Invoke(__value1);
-            }
-            else if (QueryFilterVariant3 is { } __value2)
-            {
-                queryFilterVariant3?.Invoke(__value2);
+                queryFilterVariant2?.Invoke(__value1);
             }
         }
 
@@ -325,9 +245,7 @@ namespace AI21
             {
                 ComparisonOperator,
                 typeof(global::AI21.ComparisonOperator),
-                LogicalOperator,
-                typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>),
-                QueryFilterVariant3,
+                QueryFilterVariant2,
                 typeof(global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>),
             };
             const int offset = unchecked((int)2166136261);
@@ -346,8 +264,7 @@ namespace AI21
         {
             return
                 global::System.Collections.Generic.EqualityComparer<global::AI21.ComparisonOperator?>.Default.Equals(ComparisonOperator, other.ComparisonOperator) &&
-                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<object>>?>.Default.Equals(LogicalOperator, other.LogicalOperator) &&
-                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>?>.Default.Equals(QueryFilterVariant3, other.QueryFilterVariant3)
+                global::System.Collections.Generic.EqualityComparer<global::System.Collections.Generic.Dictionary<string, global::AI21.ComparisonOperator>?>.Default.Equals(QueryFilterVariant2, other.QueryFilterVariant2)
                 ;
         }
 
